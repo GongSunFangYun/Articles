@@ -51,9 +51,7 @@ export class GiscusCommentsComponent implements OnInit, OnChanges, OnDestroy {
   private readonly themeService = inject(ThemeService);
   private readonly changeDetector = inject(ChangeDetectorRef);
   private widget?: HTMLElement;
-  private iframe?: HTMLIFrameElement;
   private loadTimer?: ReturnType<typeof setTimeout>;
-  private mountTimer?: ReturnType<typeof setTimeout>;
 
   readonly state = signal<CommentState>('loading');
   readonly discussion = signal<GiscusDiscussion | null>(null);
@@ -70,7 +68,6 @@ export class GiscusCommentsComponent implements OnInit, OnChanges, OnDestroy {
   });
 
   private readonly onWindowMessage = (event: MessageEvent) => this.handleMessage(event);
-  private readonly onFrameLoad = () => this.markReady();
   private readonly syncTheme = effect(() => {
     const theme = this.themeService.theme();
     if (!this.widget) return;
@@ -96,7 +93,6 @@ export class GiscusCommentsComponent implements OnInit, OnChanges, OnDestroy {
   ngOnDestroy() {
     this.clearTimers();
     window.removeEventListener('message', this.onWindowMessage);
-    this.iframe?.removeEventListener('load', this.onFrameLoad);
     this.host.nativeElement.replaceChildren();
     this.widget = undefined;
   }
@@ -109,10 +105,8 @@ export class GiscusCommentsComponent implements OnInit, OnChanges, OnDestroy {
     const host = this.host.nativeElement;
     const giscus = BLOG_CONFIG.giscus;
     this.clearTimers();
-    this.iframe?.removeEventListener('load', this.onFrameLoad);
     host.replaceChildren();
     this.widget = undefined;
-    this.iframe = undefined;
     this.discussion.set(null);
     this.errorText.set('');
     this.state.set('loading');
@@ -148,7 +142,6 @@ export class GiscusCommentsComponent implements OnInit, OnChanges, OnDestroy {
     host.appendChild(widget);
     this.widget = widget;
 
-    requestAnimationFrame(() => this.attachFrameLoad(widget));
     this.loadTimer = setTimeout(() => {
       if (this.state() === 'loading') {
         this.state.set('error');
@@ -159,18 +152,7 @@ export class GiscusCommentsComponent implements OnInit, OnChanges, OnDestroy {
     this.changeDetector.detectChanges();
   }
 
-  private attachFrameLoad(widget: HTMLElement, attempt = 0) {
-    if (this.widget !== widget) return;
-    const iframe = widget.shadowRoot?.querySelector('iframe');
-    if (iframe) {
-      this.iframe = iframe;
-      iframe.addEventListener('load', this.onFrameLoad, { once: true });
-      return;
-    }
-    if (attempt < 24) {
-      this.mountTimer = setTimeout(() => this.attachFrameLoad(widget, attempt + 1), 50);
-    }
-  }
+
 
   private handleMessage(event: MessageEvent<GiscusEventData>) {
     if (event.origin !== 'https://giscus.app') return;
@@ -202,11 +184,15 @@ export class GiscusCommentsComponent implements OnInit, OnChanges, OnDestroy {
     this.changeDetector.detectChanges();
   }
 
+
   private clearTimers() {
     if (this.loadTimer) clearTimeout(this.loadTimer);
-    if (this.mountTimer) clearTimeout(this.mountTimer);
     this.loadTimer = undefined;
-    this.mountTimer = undefined;
   }
 }
+
+
+
+
+
 
