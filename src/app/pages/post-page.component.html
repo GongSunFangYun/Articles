@@ -33,15 +33,9 @@
       </aside>
     </div>
 
-    <section class="comments-section">
-      <div class="comments-heading">
-        <span class="aside-label">DISCUSSION</span>
-        <span class="aside-line"></span>
-      </div>
-      <div #comments class="comments-host"></div>
-      <p class="comments-hint">评论由 GitHub Discussions 驱动。登录 GitHub 后即可参与讨论。</p>
-    </section>
+    <app-giscus-comments [pageKey]="currentPost.slug" />
   </article>
 }
+
 
 

@@ -1,0 +1,52 @@
+<section class="comments-section" aria-labelledby="comments-heading">
+  <header class="comments-heading">
+    <div class="heading-copy">
+      <span class="eyebrow">DISCUSSION</span>
+      <h2 id="comments-heading">评论与讨论</h2>
+      <p>评论、回复和反应由 GitHub Discussions 保存，登录 GitHub 后即可参与。</p>
+    </div>
+
+    <div class="heading-meta" aria-live="polite">
+      @if (commentCount() !== null) {
+        <span class="meta-pill">{{ commentCount() }} 条评论</span>
+      }
+      @if (reactionCount() > 0) {
+        <span class="meta-pill">{{ reactionCount() }} 个反应</span>
+      }
+      @if (discussion()?.url; as discussionUrl) {
+        <a class="meta-link" [href]="discussionUrl" target="_blank" rel="noreferrer">在 GitHub 查看 ↗</a>
+      }
+    </div>
+  </header>
+
+  <div class="comments-frame" [class.is-ready]="state() === 'ready'">
+    <div #host class="comments-host" [attr.aria-hidden]="state() === 'error'"></div>
+
+    @if (state() === 'loading') {
+      <div class="comments-skeleton" role="status" aria-live="polite">
+        <div class="skeleton-comment">
+          <span class="skeleton-avatar"></span>
+          <div class="skeleton-lines">
+            <span class="skeleton-line skeleton-line--short"></span>
+            <span class="skeleton-line"></span>
+            <span class="skeleton-line skeleton-line--medium"></span>
+          </div>
+        </div>
+        <span class="loading-label">正在加载 GitHub 讨论…</span>
+      </div>
+    }
+
+    @if (state() === 'error') {
+      <div class="comments-error" role="alert">
+        <strong>评论暂时没有加载出来</strong>
+        <span>{{ errorText() || '请稍后重试，文章内容不会受到影响。' }}</span>
+        <button type="button" (click)="retry()">重新加载评论</button>
+      </div>
+    }
+  </div>
+
+  <footer class="comments-footer">
+    <span>Powered by Giscus</span>
+    <a href="https://github.com/GongSunFangYun/Articles/discussions" target="_blank" rel="noreferrer">打开讨论列表 ↗</a>
+  </footer>
+</section>

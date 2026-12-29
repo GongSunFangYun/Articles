@@ -11,6 +11,7 @@
 }
 :root {
   --paper: #fafafa;
+  --surface: #ffffff;
   --paper-deep: #f2f2f2;
   --ink: #202124;
   --muted: #70757a;
@@ -57,6 +58,7 @@ a {
 
 :root[data-theme='dark'] {
   --paper: #141414;
+  --surface: #1b1b1b;
   --paper-deep: #202124;
   --ink: #e8eaed;
   --muted: #9aa0a6;
@@ -185,4 +187,14 @@ body {
 .article-body .copy-code-button.copied:hover,
 .article-body .copy-code-button.copy-failed:hover {
   background: rgba(255, 255, 255, 0.14);
+}
+
+/* The Giscus iframe lives in the web component's shadow root. */
+giscus-widget {
+  display: block;
+  width: 100%;
+}
+
+giscus-widget::part(iframe) {
+  border-radius: 7px;
 }

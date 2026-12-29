@@ -1,40 +1,31 @@
 import { DatePipe } from '@angular/common';
-import { ChangeDetectorRef, Component, ElementRef, OnDestroy, OnInit, ViewChild, effect, inject } from '@angular/core';
+import { ChangeDetectorRef, Component, ElementRef, OnDestroy, OnInit, ViewChild, inject } from '@angular/core';
 import { DomSanitizer, SafeHtml } from '@angular/platform-browser';
 import { ActivatedRoute, RouterLink } from '@angular/router';
 import { Subscription } from 'rxjs';
-import 'giscus';
-import { BLOG_CONFIG } from '../config/blog.config';
+import { GiscusCommentsComponent } from '../components/giscus-comments.component';
 import { Post } from '../models/post';
 import { MarkdownService } from '../services/markdown.service';
 import { PostService } from '../services/post.service';
-import { ThemeService } from '../services/theme.service';
 
 @Component({
   selector: 'app-post-page',
-  imports: [DatePipe, RouterLink],
+  imports: [DatePipe, RouterLink, GiscusCommentsComponent],
   templateUrl: './post-page.component.html',
   styleUrl: './post-page.component.css',
 })
 export class PostPageComponent implements OnInit, OnDestroy {
-  @ViewChild('comments', { static: false }) comments?: ElementRef<HTMLElement>;
   @ViewChild('articleBody', { static: false }) articleBody?: ElementRef<HTMLElement>;
   private readonly route = inject(ActivatedRoute);
   private readonly postService = inject(PostService);
   private readonly markdown = inject(MarkdownService);
   private readonly sanitizer = inject(DomSanitizer);
-  private readonly themeService = inject(ThemeService);
   private readonly changeDetector = inject(ChangeDetectorRef);
   private subscription?: Subscription;
   private post?: Post;
   html?: SafeHtml;
   loading = true;
   error = false;
-  private readonly syncCommentTheme = effect(() => {
-    const theme = this.themeService.theme();
-    const widget = this.comments?.nativeElement.querySelector('giscus-widget');
-    if (widget) widget.setAttribute('theme', theme);
-  });
 
   ngOnInit() {
     const slug = this.route.snapshot.paramMap.get('slug');
@@ -49,16 +40,16 @@ export class PostPageComponent implements OnInit, OnDestroy {
         this.loading = false;
         this.error = !post;
         this.post = post ?? undefined;
+        // This first render creates the comments component, which starts Giscus immediately.
+        // Markdown/Shiki rendering continues below and runs in parallel with the iframe request.
         this.changeDetector.detectChanges();
         if (!post) return;
+
         try {
           const content = this.stripFrontMatter(post.content);
           this.html = this.sanitizer.bypassSecurityTrustHtml(await this.markdown.render(content));
           this.changeDetector.detectChanges();
-          setTimeout(() => {
-            this.bindCopyButtons();
-            this.mountComments();
-          }, 0);
+          setTimeout(() => this.bindCopyButtons(), 0);
         } catch {
           this.error = true;
           this.changeDetector.detectChanges();
@@ -118,6 +109,7 @@ export class PostPageComponent implements OnInit, OnDestroy {
       button.setAttribute('title', '复制代码');
     }, 3000);
   }
+
   ngOnDestroy() {
     this.subscription?.unsubscribe();
   }
@@ -129,49 +121,4 @@ export class PostPageComponent implements OnInit, OnDestroy {
   private stripFrontMatter(content: string) {
     return content.replace(/^---\s*[\r\n]+[\s\S]*?[\r\n]+---\s*[\s\r\n]*/, '');
   }
-
-  private mountComments() {
-    const host = this.comments?.nativeElement;
-    if (!host || host.childElementCount) return;
-
-    const widget = document.createElement('giscus-widget');
-    const giscus = BLOG_CONFIG.giscus;
-    const attributes: Record<string, string> = {
-      repo: giscus.repo,
-      repoId: giscus.repoId,
-      category: giscus.category,
-      categoryId: giscus.categoryId,
-      mapping: giscus.mapping,
-      strict: giscus.strict,
-      reactionsEnabled: giscus.reactionsEnabled,
-      emitMetadata: giscus.emitMetadata,
-      inputPosition: giscus.inputPosition,
-      theme: this.themeService.theme(),
-      lang: giscus.lang,
-    };
-
-    for (const [name, value] of Object.entries(attributes)) {
-      widget.setAttribute(name, value);
-    }
-
-    host.classList.add('giscus');
-    host.appendChild(widget);
-  }
 }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-

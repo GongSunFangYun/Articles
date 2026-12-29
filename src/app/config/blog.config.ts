@@ -7,8 +7,9 @@ export const BLOG_CONFIG = {
     mapping: 'pathname',
     strict: '0',
     reactionsEnabled: '1',
-    emitMetadata: '0',
+    emitMetadata: '1',
     inputPosition: 'bottom',
     lang: 'zh-CN',
   },
 } as const;
+

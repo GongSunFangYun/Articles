@@ -16,8 +16,7 @@
 .back-link,
 .article-meta,
 .tag-list,
-.aside-label,
-.comments-hint {
+.aside-label {
   font-family: var(--sans);
 }
 
@@ -160,39 +159,6 @@
   display: none;
 }
 
-.comments-section {
-  margin-top: 62px;
-  padding-top: 28px;
-  border-top: 1px solid var(--line);
-}
-
-.comments-heading {
-  margin-bottom: 22px;
-}
-
-.aside-label {
-  color: var(--muted);
-  font-size: 10px;
-  letter-spacing: 0.06em;
-}
-
-.aside-line {
-  width: 30px;
-  height: 1px;
-  margin: 12px 0;
-  display: block;
-  background: var(--line-strong);
-}
-
-.comments-host {
-  min-height: 130px;
-}
-
-.comments-hint {
-  margin-top: 18px;
-  color: var(--muted);
-  font-size: 10px;
-}
 
 .state-page {
   padding: 140px 0;
@@ -285,3 +251,5 @@
 .article-body .code-block pre code {
   font-family: var(--code-font);
 }
+
+
