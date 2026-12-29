@@ -1,0 +1,32 @@
+<section class="articles-page">
+  <header class="page-heading">
+    <p class="eyebrow">WRITING ARCHIVE</p>
+    <h1>文章</h1>
+    <p>一些关于前端、设计、工具和日常思考的记录。</p>
+  </header>
+
+  @if (posts$ | async; as posts) {
+    @if (posts.length) {
+      <div class="post-list">
+        @for (post of posts; track post.slug) {
+          <a class="post-item" [routerLink]="['/post', post.slug]">
+            <div class="post-item-content">
+              <span class="post-title">{{ post.title }}</span>
+              <time [attr.datetime]="post.date">{{ post.date | date: 'yyyy-MM-dd' }}</time>
+            </div>
+            @if (post.description) {
+              <p>{{ post.description }}</p>
+            }
+            <div class="tag-list">
+              @for (tag of post.tags; track tag) {
+                <span>#{{ tag }}</span>
+              }
+            </div>
+          </a>
+        }
+      </div>
+    } @else {
+      <div class="empty-state">还没有文章。往 <code>content/posts</code> 里放一篇 Markdown 吧。</div>
+    }
+  }
+</section>

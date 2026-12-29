@@ -1,0 +1,37 @@
+# Dependencies
+/node_modules/
+
+# Angular build and cache
+/.angular/
+/dist/
+/tmp/
+/out-tsc/
+*.tsbuildinfo
+/coverage/
+
+# Generated article output (recreated by `npm run build`)
+/public/posts/
+
+# Cloudflare Wrangler local state
+/.wrangler/
+
+# IDE and editor state
+/.idea/*
+!/.idea/vcs.xml
+/.vscode/
+.history/
+*.iml
+*.launch
+*.sublime-workspace
+
+# Environment and logs
+.env
+.env.*
+!.env.example
+*.log
+npm-debug.log*
+yarn-error.log*
+
+# OS files
+.DS_Store
+Thumbs.db

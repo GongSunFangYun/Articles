@@ -1,0 +1,138 @@
+:host {
+  display: block;
+  min-height: 100vh;
+}
+
+.site-shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 5;
+  height: 64px;
+  border-bottom: 1px solid var(--line);
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  backdrop-filter: blur(12px);
+}
+
+.topbar-inner,
+.site-footer,
+.page-content {
+  width: min(100% - 48px, 1100px);
+  margin-inline: auto;
+}
+
+.topbar-inner {
+  height: 100%;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+
+.brand {
+  flex: 0 0 auto;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+  text-decoration: none;
+}
+
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  margin-left: 8px;
+}
+
+.site-nav a,
+.topbar-actions a {
+  padding: 7px 10px;
+  border-radius: 7px;
+  color: var(--muted);
+  font-size: 14px;
+  text-decoration: none;
+  transition: color 150ms ease, background 150ms ease;
+}
+
+.site-nav a:hover,
+.site-nav a.active,
+.topbar-actions a:hover {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+}
+
+.topbar-actions {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.topbar-actions a {
+  padding-inline: 8px;
+  font-size: 13px;
+}
+
+.page-content {
+  flex: 1;
+}
+
+.site-footer {
+  padding: 34px 0 40px;
+  display: flex;
+  justify-content: space-between;
+  gap: 20px;
+  color: var(--muted);
+  font-size: 12px;
+}
+
+@media (max-width: 640px) {
+  .topbar-inner,
+  .site-footer,
+  .page-content {
+    width: min(100% - 32px, 1100px);
+  }
+
+  .topbar-inner {
+    gap: 14px;
+  }
+
+  .site-nav {
+    margin-left: 0;
+  }
+
+  .site-nav a,
+  .topbar-actions a {
+    padding-inline: 7px;
+    font-size: 13px;
+  }
+
+  .site-footer {
+    flex-direction: column;
+    padding-bottom: 28px;
+  }
+}
+
+.theme-toggle {
+  width: 34px;
+  height: 34px;
+  border: 0;
+  border-radius: 7px;
+  background: transparent;
+  color: var(--muted);
+  font-size: 17px;
+  line-height: 1;
+  cursor: pointer;
+  transition: color 150ms ease, background 150ms ease;
+}
+
+.theme-toggle:hover {
+  color: var(--ink);
+  background: color-mix(in srgb, var(--ink) 6%, transparent);
+}
+

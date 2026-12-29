@@ -1,0 +1,33 @@
+<div class="site-shell">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" routerLink="/" aria-label="回到首页">lite.blog</a>
+      <nav class="site-nav" aria-label="主导航">
+        <a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{ exact: true }">主页</a>
+        <a routerLink="/articles" routerLinkActive="active">文章</a>
+        <a routerLink="/about" routerLinkActive="active">关于</a>
+      </nav>
+      <div class="topbar-actions">
+        <a href="https://github.com" target="_blank" rel="noreferrer" aria-label="GitHub">GitHub</a>
+        <button
+          class="theme-toggle"
+          type="button"
+          [attr.aria-label]="themeService.theme() === 'dark' ? '切换到亮色模式' : '切换到暗色模式'"
+          [title]="themeService.theme() === 'dark' ? '亮色模式' : '暗色模式'"
+          (click)="themeService.toggle()"
+        >
+          {{ themeService.theme() === 'dark' ? '☀' : '☾' }}
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="page-content">
+    <router-outlet />
+  </main>
+
+  <footer class="site-footer">
+    <span>© 2026 lite.blog</span>
+    <span>Made with Markdown</span>
+  </footer>
+</div>
